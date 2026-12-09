@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Craft | অনলাইন চাকরি প্রস্তুতি</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c}
+header{background:#123c69;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h2{margin:0}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:linear-gradient(120deg,#123c69,#1876a5);color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:30px}
+.hero p{line-height:1.8}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.section-title{text-align:center;margin:35px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.card h3{color:#145b88}
+button{background:#176b9b;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer}
+button:hover{background:#104c70}
+.notice{background:#fff4d6;padding:15px;border-radius:8px;line-height:1.8}
+footer{background:#123c69;color:white;text-align:center;padding:25px;margin-top:40px;line-height:1.8}
+a{color:inherit}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Career Craft</h2>
+<nav>
+<a href="#home">হোম</a>
+<a href="#exams">পরীক্ষা</a>
+<a href="#quiz">দৈনিক কুইজ</a>
+<a href="#about">আমাদের সম্পর্কে</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>সাফল্যের প্রস্তুতি শুরু হোক আজই</h1>
+<p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA এবং সরকারি চাকরির প্রস্তুতির নির্ভরযোগ্য প্ল্যাটফর্ম।</p>
+<button onclick="document.getElementById('exams').scrollIntoView()">পরীক্ষা দেখুন</button>
+</section>
+
+<main class="container">
+<h2 class="section-title" id="exams">চাকরির পরীক্ষার বিভাগ</h2>
+<div class="grid">
+<div class="card"><h3>BCS প্রস্তুতি</h3><p>বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্ট।</p><button onclick="alert('BCS বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
+<div class="card"><h3>প্রাথমিক শিক্ষক নিয়োগ</h3><p>প্রাথমিক শিক্ষক নিয়োগ পরীক্ষার প্রস্তুতি।</p><button onclick="alert('প্রাথমিক বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
+<div class="card"><h3>ব্যাংক জব</h3><p>ব্যাংক নিয়োগ পরীক্ষার মডেল টেস্ট ও অনুশীলন।</p><button onclick="alert('ব্যাংক বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
+<div class="card"><h3>NTRCA / শিক্ষক নিবন্ধন</h3><p>শিক্ষক নিবন্ধনের পূর্ণাঙ্গ প্রস্তুতি।</p><button onclick="alert('NTRCA বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
+<div class="card"><h3>৯ম–২০তম গ্রেড</h3><p>বিভিন্ন সরকারি চাকরির পরীক্ষার প্রস্তুতি।</p><button onclick="alert('এই বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
+</div>
+
+<h2 class="section-title" id="quiz">ফ্রি দৈনিক কুইজ</h2>
+<div class="card">
+<p>প্রতিদিন নতুন প্রশ্ন অনুশীলন করুন এবং নিজের প্রস্তুতি যাচাই করুন।</p>
+<button onclick="alert('দৈনিক কুইজ শিগগিরই চালু হবে।')">কুইজ শুরু করুন</button>
+</div>
+
+<h2 class="section-title">সর্বশেষ নোটিশ</h2>
+<div class="notice">Career Craft-এর নতুন আপডেট ও পরীক্ষার সময়সূচি এখানে প্রকাশ করা হবে।</div>
+
+<h2 class="section-title">প্রিমিয়াম সদস্যপদ</h2>
+<div class="card">
+<h3>Career Craft Premium</h3>
+<p>৩০ দিনের সদস্যপদ — ৳১৫০</p>
+<p>সদস্যদের জন্য মডেল টেস্ট ও বিশেষ প্রস্তুতি সুবিধা।</p>
+<button onclick="alert('সদস্যপদ ও পেমেন্ট ব্যবস্থা শিগগিরই চালু হবে।')">সদস্যপদ সম্পর্কে জানুন</button>
+</div>
+
+<section id="about">
+<h2 class="section-title">Career Craft সম্পর্কে</h2>
+<div class="card">
+<p>Career Craft একটি অনলাইন চাকরি পরীক্ষার প্রস্তুতি প্ল্যাটফর্ম। আমাদের লক্ষ্য চাকরিপ্রার্থীদের নিয়মিত অনুশীলন, মডেল টেস্ট ও প্রয়োজনীয় শিক্ষাসামগ্রী দিয়ে প্রস্তুতিতে সহায়তা করা।</p>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>Career Craft</strong>
+<p>আপনার স্বপ্নের চাকরির প্রস্তুতিতে পাশে আছি।</p>
+<p>© 2026 Career Craft. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
