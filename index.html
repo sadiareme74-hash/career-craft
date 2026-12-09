@@ -1,88 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Career Craft | অনলাইন চাকরি প্রস্তুতি</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Craft | চাকরির প্রস্তুতি</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c}
-header{background:#123c69;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-header h2{margin:0}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(120deg,#123c69,#1876a5);color:white;text-align:center;padding:55px 15px}
-.hero h1{font-size:30px}
-.hero p{line-height:1.8}
-.container{max-width:1100px;margin:25px auto;padding:15px}
-.section-title{text-align:center;margin:35px 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000010}
-.card h3{color:#145b88}
-button{background:#176b9b;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer}
-button:hover{background:#104c70}
-.notice{background:#fff4d6;padding:15px;border-radius:8px;line-height:1.8}
-footer{background:#123c69;color:white;text-align:center;padding:25px;margin-top:40px;line-height:1.8}
-a{color:inherit}
+:root{--navy:#123c69;--blue:#176b9b;--light:#f3f7fc;--ink:#1d2939;--muted:#667085;--green:#087b55}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--light);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:800}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:14px}nav a:hover{background:#ffffff22}
+button,.btn{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+button.secondary,.btn.secondary{background:#e7eef7;color:var(--navy)}button.green{background:var(--green)}
+.hero{background:linear-gradient(120deg,#123c69,#1876a5);color:white;text-align:center;padding:54px 16px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 10px}.hero p{max-width:760px;margin:0 auto 18px}
+.wrap{max-width:1120px;margin:auto;padding:18px}.section{margin:28px 0}.section h2{color:var(--navy);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:13px;padding:18px;box-shadow:0 3px 14px #102a430d;border:1px solid #e7edf5}.card h3{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.tag{display:inline-block;background:#eaf2fb;color:var(--navy);padding:3px 9px;border-radius:20px;font-size:12px;margin:2px}
+.notice{background:#fff4d6;border-left:4px solid #e5a000;padding:14px;border-radius:8px}.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.tabs button.active{background:var(--navy)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cfd8e3;border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
+label{font-size:14px;font-weight:600}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{font-size:26px;font-weight:800;color:var(--navy)}.question{padding:13px 0;border-bottom:1px solid #e8edf3}.option{display:block;background:#f5f8fc;padding:10px;border-radius:8px;margin:7px 0;cursor:pointer}.option input{width:auto;margin:0 7px 0 0}
+footer{background:var(--navy);color:#fff;text-align:center;padding:24px;margin-top:35px}
+@media(max-width:600px){header{position:static}nav a{font-size:13px;padding:5px}.hero{padding:38px 14px}.wrap{padding:13px}}
 </style>
 </head>
 <body>
+<header><div class="brand">Career Craft</div><nav>
+<a href="#home">হোম</a><a href="#categories">পরীক্ষা</a><a href="#quiz">দৈনিক কুইজ</a><a href="#student">ড্যাশবোর্ড</a><a href="#resources">রিসোর্স</a><a href="#membership">সদস্যপদ</a><a href="#admin">অ্যাডমিন</a>
+</nav></header>
+<section class="hero" id="home"><h1>সাফল্যের প্রস্তুতি শুরু হোক আজই</h1><p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA এবং ৯ম–২০তম গ্রেডের চাকরির প্রস্তুতির জন্য Career Craft।</p><a class="btn" href="#categories">পরীক্ষার বিভাগ দেখুন</a> <a class="btn secondary" href="#quiz">ফ্রি দৈনিক কুইজ</a></section>
+<main class="wrap">
+<div class="notice"><b>ডেমো সংস্করণ:</b> এই পৃষ্ঠাটি ওয়েবসাইটের নকশা ও নমুনা কার্যক্রম দেখায়। বাস্তব OTP/SMS, ডেটাবেজ, পেমেন্ট, স্বয়ংক্রিয় ফলাফল ও অ্যাডমিন নিরাপত্তা চালু করতে Supabase এবং সার্ভার-সাইড সংযোগ পরের ধাপে যুক্ত করতে হবে।</div>
 
-<header>
-<h2>Career Craft</h2>
-<nav>
-<a href="#home">হোম</a>
-<a href="#exams">পরীক্ষা</a>
-<a href="#quiz">দৈনিক কুইজ</a>
-<a href="#about">আমাদের সম্পর্কে</a>
-</nav>
-</header>
-
-<section class="hero" id="home">
-<h1>সাফল্যের প্রস্তুতি শুরু হোক আজই</h1>
-<p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA এবং সরকারি চাকরির প্রস্তুতির নির্ভরযোগ্য প্ল্যাটফর্ম।</p>
-<button onclick="document.getElementById('exams').scrollIntoView()">পরীক্ষা দেখুন</button>
-</section>
-
-<main class="container">
-<h2 class="section-title" id="exams">চাকরির পরীক্ষার বিভাগ</h2>
-<div class="grid">
-<div class="card"><h3>BCS প্রস্তুতি</h3><p>বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্ট।</p><button onclick="alert('BCS বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
-<div class="card"><h3>প্রাথমিক শিক্ষক নিয়োগ</h3><p>প্রাথমিক শিক্ষক নিয়োগ পরীক্ষার প্রস্তুতি।</p><button onclick="alert('প্রাথমিক বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
-<div class="card"><h3>ব্যাংক জব</h3><p>ব্যাংক নিয়োগ পরীক্ষার মডেল টেস্ট ও অনুশীলন।</p><button onclick="alert('ব্যাংক বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
-<div class="card"><h3>NTRCA / শিক্ষক নিবন্ধন</h3><p>শিক্ষক নিবন্ধনের পূর্ণাঙ্গ প্রস্তুতি।</p><button onclick="alert('NTRCA বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
-<div class="card"><h3>৯ম–২০তম গ্রেড</h3><p>বিভিন্ন সরকারি চাকরির পরীক্ষার প্রস্তুতি।</p><button onclick="alert('এই বিভাগ শিগগিরই চালু হবে।')">প্রবেশ করুন</button></div>
-</div>
-
-<h2 class="section-title" id="quiz">ফ্রি দৈনিক কুইজ</h2>
-<div class="card">
-<p>প্রতিদিন নতুন প্রশ্ন অনুশীলন করুন এবং নিজের প্রস্তুতি যাচাই করুন।</p>
-<button onclick="alert('দৈনিক কুইজ শিগগিরই চালু হবে।')">কুইজ শুরু করুন</button>
-</div>
-
-<h2 class="section-title">সর্বশেষ নোটিশ</h2>
-<div class="notice">Career Craft-এর নতুন আপডেট ও পরীক্ষার সময়সূচি এখানে প্রকাশ করা হবে।</div>
-
-<h2 class="section-title">প্রিমিয়াম সদস্যপদ</h2>
-<div class="card">
-<h3>Career Craft Premium</h3>
-<p>৩০ দিনের সদস্যপদ — ৳১৫০</p>
-<p>সদস্যদের জন্য মডেল টেস্ট ও বিশেষ প্রস্তুতি সুবিধা।</p>
-<button onclick="alert('সদস্যপদ ও পেমেন্ট ব্যবস্থা শিগগিরই চালু হবে।')">সদস্যপদ সম্পর্কে জানুন</button>
-</div>
-
-<section id="about">
-<h2 class="section-title">Career Craft সম্পর্কে</h2>
-<div class="card">
-<p>Career Craft একটি অনলাইন চাকরি পরীক্ষার প্রস্তুতি প্ল্যাটফর্ম। আমাদের লক্ষ্য চাকরিপ্রার্থীদের নিয়মিত অনুশীলন, মডেল টেস্ট ও প্রয়োজনীয় শিক্ষাসামগ্রী দিয়ে প্রস্তুতিতে সহায়তা করা।</p>
-</div>
-</section>
+<section class="section" id="categories"><h2>চাকরির পরীক্ষার বিভাগ</h2><div class="grid" id="categoryGrid"></div></section>
+<section class="section" id="tests"><h2>মডেল টেস্ট ও আর্কাইভ</h2><div class="card"><div class="row"><div><label>পরীক্ষার বিভাগ</label><select id="testCategory"></select></div><div><label>পরীক্ষার ধরন</label><select id="testType"><option>সব পরীক্ষা</option><option>বিষয়ভিত্তিক</option><option>টপিকভিত্তিক</option><option>পূর্ণাঙ্গ মডেল টেস্ট</option><option>পূর্ববর্তী প্রশ্ন</option></select></div></div><div id="testList"></div></div></section>
+<section class="section" id="quiz"><h2>ফ্রি দৈনিক কুইজ</h2><div class="card"><p>নমুনা কুইজে অংশ নিয়ে ডেমো ফলাফল দেখুন।</p><div id="quizArea"></div><button onclick="submitQuiz()">উত্তর জমা দিন</button><p id="quizResult" aria-live="polite"></p></div></section>
+<section class="section" id="student"><h2>শিক্ষার্থী ড্যাশবোর্ড</h2><div class="grid">
+<div class="card"><div class="muted">মোট পরীক্ষা</div><div class="stat" id="attempts">০</div></div><div class="card"><div class="muted">পাস</div><div class="stat" id="passed">০</div></div><div class="card"><div class="muted">ফেল</div><div class="stat" id="failed">০</div></div><div class="card"><div class="muted">সঠিক / ভুল / বাদ</div><div class="stat" id="answers">০ / ০ / ০</div></div></div>
+<div class="card" style="margin-top:14px"><h3>প্রোফাইল ও কোর্স</h3><p>নাম: ডেমো শিক্ষার্থী</p><p>কোর্স: Career Craft Premium (নমুনা)</p><p>মেয়াদ: ৩০ দিন | অবস্থা: ডেমো</p><p class="muted">বাস্তব তথ্য শিক্ষার্থীর সংরক্ষিত পরীক্ষার রেকর্ড ও সাবস্ক্রিপশন থেকে গণনা হবে।</p></div></section>
+<section class="section" id="resources"><h2>শিক্ষাসামগ্রী ও আপডেট</h2><div class="grid">
+<div class="card"><h3>BCS Job Solution</h3><p>বিগত BCS প্রশ্ন ও ব্যাখ্যাসহ সমাধান।</p></div><div class="card"><h3>PDF লাইব্রেরি</h3><p>বিভাগ ও বিষয় অনুযায়ী PDF নোট ও উত্তরপত্র।</p></div><div class="card"><h3>দৈনিক পত্রিকা</h3><p>অনুমোদিত/নিজস্ব শিক্ষাসামগ্রী প্রকাশের জায়গা।</p></div><div class="card"><h3>পরীক্ষার রুটিন</h3><p>বিভাগভিত্তিক পরীক্ষার সময়সূচি।</p></div><div class="card"><h3>চাকরির সার্কুলার</h3><p>সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ।</p></div><div class="card"><h3>নোটিশ বোর্ড</h3><p>অ্যাডমিন অনুমোদিত নোটিশ ও গুরুত্বপূর্ণ ঘোষণা।</p></div></div></section>
+<section class="section" id="membership"><h2>প্রিমিয়াম সদস্যপদ</h2><div class="card"><span class="tag">৩০ দিনের প্যাকেজ</span><h3>Career Craft Premium — ৳১৫০</h3><p>মডেল টেস্ট, বিশেষ প্রস্তুতি ও বিস্তারিত পারফরম্যান্স সুবিধা।</p><p class="muted">পেমেন্ট গেটওয়ে সংযুক্ত হলে bKash, Nagad ও Rocket থেকে পেমেন্ট নেওয়া যাবে। এখনো কোনো টাকা পাঠাবেন না।</p><button onclick="alert('এটি ডেমো। বাস্তব পেমেন্ট চালু হয়নি।')">সদস্যপদ নিন</button></div></section>
+<section class="section" id="login"><h2>শিক্ষার্থী লগইন (ডেমো ফর্ম)</h2><div class="card"><div class="row"><div><label>মোবাইল নম্বর</label><input id="phone" placeholder="01XXXXXXXXX" inputmode="numeric"></div><div><label>OTP</label><input id="otp" placeholder="বাস্তব OTP সংযুক্ত নয়" inputmode="numeric"></div></div><button onclick="alert('ডেমো মাত্র—SMS OTP এখনো সংযুক্ত হয়নি।')">লগইন / নিবন্ধন</button></div></section>
+<section class="section" id="admin"><h2>অ্যাডমিন প্যানেল (নকশা)</h2><div class="card"><p>এখান থেকে বিভাগ, প্রশ্ন, উত্তর, ব্যাখ্যা, পরীক্ষা, PDF, পত্রিকা, সার্কুলার, রুটিন, নোটিশ, শিক্ষার্থী, সদস্যপদ, পেমেন্ট ও WhatsApp চ্যানেল পরিচালনার ইন্টারফেস পরের ধাপে তৈরি হবে।</p><p class="muted">নিরাপত্তার জন্য অ্যাডমিন অনুমতি সার্ভার/Supabase-এ যাচাই করতে হবে; এই ডেমো পৃষ্ঠায় অ্যাডমিন লগইন বা নিরাপদ নিয়ন্ত্রণ নেই।</p></div></section>
 </main>
-
-<footer>
-<strong>Career Craft</strong>
-<p>আপনার স্বপ্নের চাকরির প্রস্তুতিতে পাশে আছি।</p>
-<p>© 2026 Career Craft. All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+<footer><b>Career Craft</b><p>আপনার স্বপ্নের চাকরির প্রস্তুতিতে পাশে আছি।</p><small>© 2026 Career Craft</small></footer>
+<script>
+const categories=["BCS","প্রাথমিক শিক্ষক নিয়োগ","ব্যাংক জব","NTRCA / শিক্ষক নিবন্ধন","৯ম–২০তম গ্রেড"];
+const grid=document.getElementById('categoryGrid');
+categories.forEach((c,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${c}</h3><p>বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্টের প্রস্তুতি।</p><span class="tag">পরীক্ষা</span> <span class="tag">আর্কাইভ</span><br><button onclick="selectCategory(${i})">বিভাগ দেখুন</button>`;grid.appendChild(d)});
+const select=document.getElementById('testCategory');categories.forEach(c=>{let o=document.createElement('option');o.textContent=c;select.appendChild(o)});
+function selectCategory(i){select.selectedIndex=i;document.getElementById('tests').scrollIntoView({behavior:'smooth'});renderTests()}
+function renderTests(){document.getElementById('testList').innerHTML=`<p><b>${select.value}</b> — ${document.getElementById('testType').value}</p><p class="muted">এখনো কোনো বাস্তব পরীক্ষা ডেটাবেজ থেকে লোড হয়নি। Supabase সংযোগের পর এখানে সংরক্ষিত পরীক্ষা দেখাবে।</p>`}
+select.onchange=renderTests;document.getElementById('testType').onchange=renderTests;renderTests();
+const quiz=[{q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",a:["১৬ ডিসেম্বর ১৯৭১","১৬ ডিসেম্বর ১৯৭২","২৬ মার্চ ১৯৭১"],correct:1},{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["শাপলা","গোলাপ","জুঁই"],correct:0}];
+const qa=document.getElementById('quizArea');quiz.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('');qa.appendChild(d)});
+function submitQuiz(){let correct=0,wrong=0,skipped=0;quiz.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(!v)skipped++;else if(+v.value===q.correct)correct++;else wrong++});document.getElementById('quizResult').textContent=`ডেমো ফলাফল: সঠিক ${correct}, ভুল ${wrong}, উত্তর দেননি ${skipped}।`;let old=JSON.parse(localStorage.getItem('cc_demo')||'{"attempts":0,"passed":0,"failed":0,"correct":0,"wrong":0,"skipped":0}');old.attempts++;if(correct>=1)old.passed++;else old.failed++;old.correct+=correct;old.wrong+=wrong;old.skipped+=skipped;localStorage.setItem('cc_demo',JSON.stringify(old));updateStats()}
+function updateStats(){let s=JSON.parse(localStorage.getItem('cc_demo')||'{"attempts":0,"passed":0,"failed":0,"correct":0,"wrong":0,"skipped":0}');document.getElementById('attempts').textContent=s.attempts;document.getElementById('passed').textContent=s.passed;document.getElementById('failed').textContent=s.failed;document.getElementById('answers').textContent=`${s.correct} / ${s.wrong} / ${s.skipped}`}
+updateStats();
+</script>
+</body></html>
