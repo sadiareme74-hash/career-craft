@@ -25,23 +25,38 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:24px;margin-t
 </head>
 <body>
 <header><div class="brand">Career Craft</div><nav>
-<a href="#home">হোম</a><a href="#categories">পরীক্ষা</a><a href="#quiz">দৈনিক কুইজ</a><a href="#student">ড্যাশবোর্ড</a><a href="#resources">রিসোর্স</a><a href="#membership">সদস্যপদ</a><a href="#admin">অ্যাডমিন</a>
+<a href="#home">হোম</a><a href="#categories">পরীক্ষা</a><a href="#job-solutions">জব সলিউশন</a><a href="#quiz">দৈনিক কুইজ</a><a href="#student">ড্যাশবোর্ড</a><a href="#resources">রিসোর্স</a><a href="#membership">সদস্যপদ</a><a href="#admin">অ্যাডমিন</a>
 </nav></header>
 <section class="hero" id="home"><h1>সাফল্যের প্রস্তুতি শুরু হোক আজই</h1><p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA এবং ৯ম–২০তম গ্রেডের চাকরির প্রস্তুতির জন্য Career Craft।</p><a class="btn" href="#categories">পরীক্ষার বিভাগ দেখুন</a> <a class="btn secondary" href="#quiz">ফ্রি দৈনিক কুইজ</a></section>
 <main class="wrap">
 <div class="notice"><b>ডেমো সংস্করণ:</b> এই পৃষ্ঠাটি ওয়েবসাইটের নকশা ও নমুনা কার্যক্রম দেখায়। বাস্তব OTP/SMS, ডেটাবেজ, পেমেন্ট, স্বয়ংক্রিয় ফলাফল ও অ্যাডমিন নিরাপত্তা চালু করতে Supabase এবং সার্ভার-সাইড সংযোগ পরের ধাপে যুক্ত করতে হবে।</div>
 
 <section class="section" id="categories"><h2>চাকরির পরীক্ষার বিভাগ</h2><div class="grid" id="categoryGrid"></div></section>
+
 <section class="section" id="tests"><h2>মডেল টেস্ট ও আর্কাইভ</h2><div class="card"><div class="row"><div><label>পরীক্ষার বিভাগ</label><select id="testCategory"></select></div><div><label>পরীক্ষার ধরন</label><select id="testType"><option>সব পরীক্ষা</option><option>বিষয়ভিত্তিক</option><option>টপিকভিত্তিক</option><option>পূর্ণাঙ্গ মডেল টেস্ট</option><option>পূর্ববর্তী প্রশ্ন</option></select></div></div><div id="testList"></div></div></section>
+
+<!-- সকল চাকরির পরীক্ষার জন্য এক জায়গায় জব সলিউশন -->
+<section class="section" id="job-solutions">
+<h2>সকল চাকরির পরীক্ষার জব সলিউশন</h2>
+<p class="muted">প্রতিটি পরীক্ষার বিগত বছরের প্রশ্ন, সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা আলাদা বিভাগে সাজানো থাকবে।</p>
+<div class="grid" id="solutionGrid"></div>
+<div class="card" style="margin-top:14px">
+<label for="solutionCategory">জব সলিউশনের পরীক্ষার বিভাগ নির্বাচন করুন</label>
+<select id="solutionCategory"></select>
+<div id="solutionDetails"></div>
+</div>
+</section>
+
 <section class="section" id="quiz"><h2>ফ্রি দৈনিক কুইজ</h2><div class="card"><p>নমুনা কুইজে অংশ নিয়ে ডেমো ফলাফল দেখুন।</p><div id="quizArea"></div><button onclick="submitQuiz()">উত্তর জমা দিন</button><p id="quizResult" aria-live="polite"></p></div></section>
 <section class="section" id="student"><h2>শিক্ষার্থী ড্যাশবোর্ড</h2><div class="grid">
 <div class="card"><div class="muted">মোট পরীক্ষা</div><div class="stat" id="attempts">০</div></div><div class="card"><div class="muted">পাস</div><div class="stat" id="passed">০</div></div><div class="card"><div class="muted">ফেল</div><div class="stat" id="failed">০</div></div><div class="card"><div class="muted">সঠিক / ভুল / বাদ</div><div class="stat" id="answers">০ / ০ / ০</div></div></div>
 <div class="card" style="margin-top:14px"><h3>প্রোফাইল ও কোর্স</h3><p>নাম: ডেমো শিক্ষার্থী</p><p>কোর্স: Career Craft Premium (নমুনা)</p><p>মেয়াদ: ৩০ দিন | অবস্থা: ডেমো</p><p class="muted">বাস্তব তথ্য শিক্ষার্থীর সংরক্ষিত পরীক্ষার রেকর্ড ও সাবস্ক্রিপশন থেকে গণনা হবে।</p></div></section>
 <section class="section" id="resources"><h2>শিক্ষাসামগ্রী ও আপডেট</h2><div class="grid">
-<div class="card"><h3>BCS Job Solution</h3><p>বিগত BCS প্রশ্ন ও ব্যাখ্যাসহ সমাধান।</p></div><div class="card"><h3>PDF লাইব্রেরি</h3><p>বিভাগ ও বিষয় অনুযায়ী PDF নোট ও উত্তরপত্র।</p></div><div class="card"><h3>দৈনিক পত্রিকা</h3><p>অনুমোদিত/নিজস্ব শিক্ষাসামগ্রী প্রকাশের জায়গা।</p></div><div class="card"><h3>পরীক্ষার রুটিন</h3><p>বিভাগভিত্তিক পরীক্ষার সময়সূচি।</p></div><div class="card"><h3>চাকরির সার্কুলার</h3><p>সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ।</p></div><div class="card"><h3>নোটিশ বোর্ড</h3><p>অ্যাডমিন অনুমোদিত নোটিশ ও গুরুত্বপূর্ণ ঘোষণা।</p></div></div></section>
+<div class="card"><h3>সকল পরীক্ষার Job Solution</h3><p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA ও ৯ম–২০তম গ্রেডের বিগত প্রশ্নের সমাধান।</p><a class="btn" href="#job-solutions">জব সলিউশন দেখুন</a></div>
+<div class="card"><h3>PDF লাইব্রেরি</h3><p>বিভাগ ও বিষয় অনুযায়ী PDF নোট ও উত্তরপত্র।</p></div><div class="card"><h3>দৈনিক পত্রিকা</h3><p>অনুমোদিত/নিজস্ব শিক্ষাসামগ্রী প্রকাশের জায়গা।</p></div><div class="card"><h3>পরীক্ষার রুটিন</h3><p>বিভাগভিত্তিক পরীক্ষার সময়সূচি।</p></div><div class="card"><h3>চাকরির সার্কুলার</h3><p>সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ।</p></div><div class="card"><h3>নোটিশ বোর্ড</h3><p>অ্যাডমিন অনুমোদিত নোটিশ ও গুরুত্বপূর্ণ ঘোষণা।</p></div></div></section>
 <section class="section" id="membership"><h2>প্রিমিয়াম সদস্যপদ</h2><div class="card"><span class="tag">৩০ দিনের প্যাকেজ</span><h3>Career Craft Premium — ৳১৫০</h3><p>মডেল টেস্ট, বিশেষ প্রস্তুতি ও বিস্তারিত পারফরম্যান্স সুবিধা।</p><p class="muted">পেমেন্ট গেটওয়ে সংযুক্ত হলে bKash, Nagad ও Rocket থেকে পেমেন্ট নেওয়া যাবে। এখনো কোনো টাকা পাঠাবেন না।</p><button onclick="alert('এটি ডেমো। বাস্তব পেমেন্ট চালু হয়নি।')">সদস্যপদ নিন</button></div></section>
 <section class="section" id="login"><h2>শিক্ষার্থী লগইন (ডেমো ফর্ম)</h2><div class="card"><div class="row"><div><label>মোবাইল নম্বর</label><input id="phone" placeholder="01XXXXXXXXX" inputmode="numeric"></div><div><label>OTP</label><input id="otp" placeholder="বাস্তব OTP সংযুক্ত নয়" inputmode="numeric"></div></div><button onclick="alert('ডেমো মাত্র—SMS OTP এখনো সংযুক্ত হয়নি।')">লগইন / নিবন্ধন</button></div></section>
-<section class="section" id="admin"><h2>অ্যাডমিন প্যানেল (নকশা)</h2><div class="card"><p>এখান থেকে বিভাগ, প্রশ্ন, উত্তর, ব্যাখ্যা, পরীক্ষা, PDF, পত্রিকা, সার্কুলার, রুটিন, নোটিশ, শিক্ষার্থী, সদস্যপদ, পেমেন্ট ও WhatsApp চ্যানেল পরিচালনার ইন্টারফেস পরের ধাপে তৈরি হবে।</p><p class="muted">নিরাপত্তার জন্য অ্যাডমিন অনুমতি সার্ভার/Supabase-এ যাচাই করতে হবে; এই ডেমো পৃষ্ঠায় অ্যাডমিন লগইন বা নিরাপদ নিয়ন্ত্রণ নেই।</p></div></section>
+<section class="section" id="admin"><h2>অ্যাডমিন প্যানেল (নকশা)</h2><div class="card"><p>এখান থেকে বিভাগ, প্রশ্ন, উত্তর, ব্যাখ্যা, পরীক্ষা, জব সলিউশন, PDF, পত্রিকা, সার্কুলার, রুটিন, নোটিশ, শিক্ষার্থী, সদস্যপদ, পেমেন্ট ও WhatsApp চ্যানেল পরিচালনার ইন্টারফেস পরের ধাপে তৈরি হবে।</p><p class="muted">নিরাপত্তার জন্য অ্যাডমিন অনুমতি সার্ভার/Supabase-এ যাচাই করতে হবে; এই ডেমো পৃষ্ঠায় অ্যাডমিন লগইন বা নিরাপদ নিয়ন্ত্রণ নেই।</p></div></section>
 </main>
 <footer><b>Career Craft</b><p>আপনার স্বপ্নের চাকরির প্রস্তুতিতে পাশে আছি।</p><small>© 2026 Career Craft</small></footer>
 <script>
@@ -52,6 +67,31 @@ const select=document.getElementById('testCategory');categories.forEach(c=>{let 
 function selectCategory(i){select.selectedIndex=i;document.getElementById('tests').scrollIntoView({behavior:'smooth'});renderTests()}
 function renderTests(){document.getElementById('testList').innerHTML=`<p><b>${select.value}</b> — ${document.getElementById('testType').value}</p><p class="muted">এখনো কোনো বাস্তব পরীক্ষা ডেটাবেজ থেকে লোড হয়নি। Supabase সংযোগের পর এখানে সংরক্ষিত পরীক্ষা দেখাবে।</p>`}
 select.onchange=renderTests;document.getElementById('testType').onchange=renderTests;renderTests();
+
+// পাঁচটি পরীক্ষার বিভাগেই আলাদা জব সলিউশন প্রবেশপথ
+const solutionGrid=document.getElementById('solutionGrid');
+const solutionSelect=document.getElementById('solutionCategory');
+categories.forEach((c,i)=>{
+  const option=document.createElement('option'); option.value=i; option.textContent=c; solutionSelect.appendChild(option);
+  const card=document.createElement('div'); card.className='card';
+  card.innerHTML=`<h3>${c}</h3><p>বিগত প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যাসহ জব সলিউশন।</p><button onclick="openSolution(${i})">এই বিভাগের জব সলিউশন</button>`;
+  solutionGrid.appendChild(card);
+});
+function openSolution(i){
+  solutionSelect.value=String(i);
+  renderSolution();
+  document.getElementById('job-solutions').scrollIntoView({behavior:'smooth'});
+}
+function renderSolution(){
+  const category=categories[Number(solutionSelect.value)];
+  document.getElementById('solutionDetails').innerHTML=
+    `<h3>${category} — জব সলিউশন</h3>
+     <p>এই বিভাগে ${category}-এর বিগত বছরের প্রশ্ন, প্রতিটি প্রশ্নের সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা বছর ও পরীক্ষা অনুযায়ী সাজানো থাকবে।</p>
+     <p class="muted">এখন এটি নকশা/ডেমো। বাস্তব প্রশ্ন ও সমাধান Supabase ডেটাবেজে যোগ করে সংযুক্ত করার পর এখানে দেখা যাবে।</p>`;
+}
+solutionSelect.onchange=renderSolution;
+renderSolution();
+
 const quiz=[{q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",a:["১৬ ডিসেম্বর ১৯৭১","১৬ ডিসেম্বর ১৯৭২","২৬ মার্চ ১৯৭১"],correct:1},{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["শাপলা","গোলাপ","জুঁই"],correct:0}];
 const qa=document.getElementById('quizArea');quiz.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('');qa.appendChild(d)});
 function submitQuiz(){let correct=0,wrong=0,skipped=0;quiz.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(!v)skipped++;else if(+v.value===q.correct)correct++;else wrong++});document.getElementById('quizResult').textContent=`ডেমো ফলাফল: সঠিক ${correct}, ভুল ${wrong}, উত্তর দেননি ${skipped}।`;let old=JSON.parse(localStorage.getItem('cc_demo')||'{"attempts":0,"passed":0,"failed":0,"correct":0,"wrong":0,"skipped":0}');old.attempts++;if(correct>=1)old.passed++;else old.failed++;old.correct+=correct;old.wrong+=wrong;old.skipped+=skipped;localStorage.setItem('cc_demo',JSON.stringify(old));updateStats()}
