@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Craft | চাকরির প্রস্তুতি</title>
+<style>
+:root{--navy:#123c69;--blue:#176b9b;--light:#f3f7fc;--ink:#1d2939;--muted:#667085;--green:#087b55}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--light);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:22px;font-weight:800}nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:14px}nav a:hover{background:#ffffff22}
+button,.btn{border:0;background:var(--blue);color:white;padding:10px 15px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+button.secondary,.btn.secondary{background:#e7eef7;color:var(--navy)}button.green{background:var(--green)}
+.hero{background:linear-gradient(120deg,#123c69,#1876a5);color:white;text-align:center;padding:54px 16px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 10px}.hero p{max-width:760px;margin:0 auto 18px}
+.wrap{max-width:1120px;margin:auto;padding:18px}.section{margin:28px 0}.section h2{color:var(--navy);margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:13px;padding:18px;box-shadow:0 3px 14px #102a430d;border:1px solid #e7edf5}.card h3{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.tag{display:inline-block;background:#eaf2fb;color:var(--navy);padding:3px 9px;border-radius:20px;font-size:12px;margin:2px}
+.notice{background:#fff4d6;border-left:4px solid #e5a000;padding:14px;border-radius:8px}.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.tabs button.active{background:var(--navy)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cfd8e3;border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
+label{font-size:14px;font-weight:600}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{font-size:26px;font-weight:800;color:var(--navy)}.question{padding:13px 0;border-bottom:1px solid #e8edf3}.option{display:block;background:#f5f8fc;padding:10px;border-radius:8px;margin:7px 0;cursor:pointer}.option input{width:auto;margin:0 7px 0 0}
+footer{background:var(--navy);color:#fff;text-align:center;padding:24px;margin-top:35px}
+.status{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:7px;background:#fff;border:1px solid #ead9a7}
+.package-price{font-size:28px;font-weight:800;color:var(--navy);margin:4px 0}
+@media(max-width:600px){header{position:static}nav a{font-size:13px;padding:5px}.hero{padding:38px 14px}.wrap{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Career Craft</div><nav>
+<a href="#home">হোম</a><a href="#categories">পরীক্ষা</a><a href="#job-solutions">জব সলিউশন</a><a href="#quiz">দৈনিক কুইজ</a><a href="#student">ড্যাশবোর্ড</a><a href="#resources">রিসোর্স</a><a href="#membership">সদস্যপদ</a><a href="#admin">অ্যাডমিন</a>
+</nav></header>
+<section class="hero" id="home"><h1>সাফল্যের প্রস্তুতি শুরু হোক আজই</h1><p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA এবং ৯ম–২০তম গ্রেডের চাকরির প্রস্তুতির জন্য Career Craft।</p><a class="btn" href="#categories">পরীক্ষার বিভাগ দেখুন</a> <a class="btn secondary" href="#quiz">ফ্রি দৈনিক কুইজ</a></section>
+<main class="wrap">
+<div class="notice"><b>সংযোগ পরীক্ষার ধাপ:</b> Supabase-এর Publishable key দিয়ে ব্রাউজার থেকে সংযোগ যাচাই করা হবে। এই ধাপে কোনো ডেটা লেখা বা পরিবর্তন করা হবে না।<div id="supabaseStatus" class="status" aria-live="polite">Supabase সংযোগ যাচাই হচ্ছে...</div></div>
+<section class="section" id="categories"><h2>চাকরির পরীক্ষার বিভাগ</h2><div class="grid" id="categoryGrid"></div></section>
+<section class="section" id="tests"><h2>মডেল টেস্ট ও আর্কাইভ</h2><div class="card"><div class="row"><div><label>পরীক্ষার বিভাগ</label><select id="testCategory"></select></div><div><label>পরীক্ষার ধরন</label><select id="testType"><option>সব পরীক্ষা</option><option>বিষয়ভিত্তিক</option><option>টপিকভিত্তিক</option><option>পূর্ণাঙ্গ মডেল টেস্ট</option><option>পূর্ববর্তী প্রশ্ন</option></select></div></div><div id="testList"></div></div></section>
+<section class="section" id="job-solutions">
+<h2>সকল চাকরির পরীক্ষার জব সলিউশন</h2>
+<p class="muted">প্রতিটি পরীক্ষার বিগত বছরের প্রশ্ন, সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা আলাদা বিভাগে সাজানো থাকবে।</p>
+<div class="grid" id="solutionGrid"></div>
+<div class="card" style="margin-top:14px">
+<label for="solutionCategory">জব সলিউশনের পরীক্ষার বিভাগ নির্বাচন করুন</label>
+<select id="solutionCategory"></select>
+<div id="solutionDetails"></div>
+</div>
+</section>
+<section class="section" id="quiz"><h2>ফ্রি দৈনিক কুইজ</h2><div class="card"><p>নমুনা কুইজে অংশ নিয়ে ডেমো ফলাফল দেখুন।</p><div id="quizArea"></div><button onclick="submitQuiz()">উত্তর জমা দিন</button><p id="quizResult" aria-live="polite"></p></div></section>
+<section class="section" id="student"><h2>শিক্ষার্থী ড্যাশবোর্ড</h2><div class="grid">
+<div class="card"><div class="muted">মোট পরীক্ষা</div><div class="stat" id="attempts">০</div></div><div class="card"><div class="muted">পাস</div><div class="stat" id="passed">০</div></div><div class="card"><div class="muted">ফেল</div><div class="stat" id="failed">০</div></div><div class="card"><div class="muted">সঠিক / ভুল / বাদ</div><div class="stat" id="answers">০ / ০ / ০</div></div></div>
+<div class="card" style="margin-top:14px"><h3>প্রোফাইল ও কোর্স</h3><p>নাম: ডেমো শিক্ষার্থী</p><p>কোর্স: Career Craft Premium (নমুনা)</p><p>মেয়াদ: ডেমো</p><p class="muted">বাস্তব তথ্য শিক্ষার্থীর সংরক্ষিত পরীক্ষার রেকর্ড ও সাবস্ক্রিপশন থেকে গণনা হবে।</p></div></section>
+<section class="section" id="resources"><h2>শিক্ষাসামগ্রী ও আপডেট</h2><div class="grid">
+<div class="card"><h3>সকল পরীক্ষার Job Solution</h3><p>BCS, প্রাথমিক শিক্ষক নিয়োগ, ব্যাংক জব, NTRCA ও ৯ম–২০তম গ্রেডের বিগত প্রশ্নের সমাধান।</p><a class="btn" href="#job-solutions">জব সলিউশন দেখুন</a></div>
+<div class="card"><h3>PDF লাইব্রেরি</h3><p>বিভাগ ও বিষয় অনুযায়ী PDF নোট ও উত্তরপত্র।</p></div><div class="card"><h3>দৈনিক পত্রিকা</h3><p>অনুমোদিত/নিজস্ব শিক্ষাসামগ্রী প্রকাশের জায়গা।</p></div><div class="card"><h3>পরীক্ষার রুটিন</h3><p>বিভাগভিত্তিক পরীক্ষার সময়সূচি।</p></div><div class="card"><h3>চাকরির সার্কুলার</h3><p>সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ।</p></div><div class="card"><h3>নোটিশ বোর্ড</h3><p>অ্যাডমিন অনুমোদিত নোটিশ ও গুরুত্বপূর্ণ ঘোষণা।</p></div></div></section>
+<section class="section" id="membership"><h2>প্রিমিয়াম সদস্যপদ</h2><p class="muted">সব প্যাকেজে একই প্রিমিয়াম সুবিধা থাকবে। পেমেন্ট ব্যবস্থা এখনো চালু হয়নি।</p><div class="grid">
+<div class="card"><span class="tag">৩০ দিনের প্যাকেজ</span><h3>১ মাস</h3><div class="package-price">৳১৫০</div><p>মেয়াদ: ৩০ দিন</p><button onclick="alert('এটি ডেমো। বাস্তব পেমেন্ট চালু হয়নি।')">প্যাকেজ নির্বাচন</button></div>
+<div class="card"><span class="tag">৯০ দিনের প্যাকেজ</span><h3>৩ মাস</h3><div class="package-price">৳৫০০</div><p>মেয়াদ: ৯০ দিন</p><button onclick="alert('এটি ডেমো। বাস্তব পেমেন্ট চালু হয়নি।')">প্যাকেজ নির্বাচন</button></div>
+<div class="card"><span class="tag">১৮০ দিনের প্যাকেজ</span><h3>৬ মাস</h3><div class="package-price">৳৯৯০</div><p>মেয়াদ: ১৮০ দিন</p><button onclick="alert('এটি ডেমো। বাস্তব পেমেন্ট চালু হয়নি।')">প্যাকেজ নির্বাচন</button></div>
+</div></section>
+<section class="section" id="login"><h2>শিক্ষার্থী লগইন (ডেমো ফর্ম)</h2><div class="card"><div class="row"><div><label>মোবাইল নম্বর</label><input id="phone" placeholder="01XXXXXXXXX" inputmode="numeric"></div><div><label>OTP</label><input id="otp" placeholder="বাস্তব OTP সংযুক্ত নয়" inputmode="numeric"></div></div><button onclick="alert('ডেমো মাত্র—SMS OTP এখনো সংযুক্ত হয়নি।')">লগইন / নিবন্ধন</button></div></section>
+<section class="section" id="admin"><h2>অ্যাডমিন প্যানেল (নকশা)</h2><div class="card"><p>এখান থেকে বিভাগ, প্রশ্ন, উত্তর, ব্যাখ্যা, পরীক্ষা, জব সলিউশন, PDF, পত্রিকা, সার্কুলার, রুটিন, নোটিশ, শিক্ষার্থী, সদস্যপদ, পেমেন্ট ও WhatsApp চ্যানেল পরিচালনার ইন্টারফেস পরের ধাপে তৈরি হবে।</p><p class="muted">নিরাপত্তার জন্য অ্যাডমিন অনুমতি সার্ভার/Supabase-এ যাচাই করতে হবে; এই ডেমো পৃষ্ঠায় অ্যাডমিন লগইন বা নিরাপদ নিয়ন্ত্রণ নেই।</p></div></section>
+</main>
+<footer><b>Career Craft</b><p>আপনার স্বপ্নের চাকরির প্রস্তুতিতে পাশে আছি।</p><small>© 2026 Career Craft</small></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Supabase browser connection: publishable key is intended for client-side use.
+   Never put a secret/service_role key in this file. This test performs READ only. */
+const SUPABASE_URL = "https://tqswjiseibxxlhgpgnhv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tbwuPhnG1ZI8WGwRtfJtLw_eev8RaV5";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let categories = [];
+let categoryRows = [];
+
+function showConnectionMessage(message, success=false){
+  const status = document.getElementById("supabaseStatus");
+  status.textContent = message;
+  status.style.background = success ? "#e8f7ef" : "#fff4d6";
+}
+
+async function loadCategories(){
+  try{
+    const { data, error } = await supabaseClient
+      .from("exam_categories")
+      .select("id, slug, name, description, is_active")
+      .eq("is_active", true)
+      .order("name", { ascending: true });
+
+    if(error) throw error;
+    if(!data || data.length === 0){
+      showConnectionMessage("Supabase সংযোগ হয়েছে, কিন্তু exam_categories টেবিলে সক্রিয় কোনো বিভাগ পাওয়া যায়নি।");
+      return;
+    }
+
+    categoryRows = data;
+    categories = data.map(row => row.name);
+    renderCategorySections();
+    showConnectionMessage("Supabase সংযোগ সফল। ডেটাবেজ থেকে " + data.length + "টি সক্রিয় পরীক্ষার বিভাগ লোড হয়েছে।", true);
+  }catch(error){
+    showConnectionMessage("বিভাগ লোড করা যায়নি: " + (error.message || "অজানা সমস্যা"));
+  }
+}
+
+function renderCategorySections(){
+  const grid = document.getElementById("categoryGrid");
+  const testSelect = document.getElementById("testCategory");
+  const solutionGrid = document.getElementById("solutionGrid");
+  const solutionSelect = document.getElementById("solutionCategory");
+
+  grid.replaceChildren();
+  testSelect.replaceChildren();
+  solutionGrid.replaceChildren();
+  solutionSelect.replaceChildren();
+
+  categoryRows.forEach((row, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = row.name;
+    const description = document.createElement("p");
+    description.textContent = row.description || "বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্টের প্রস্তুতি।";
+    const tags = document.createElement("div");
+    tags.innerHTML = '<span class="tag">পরীক্ষা</span> <span class="tag">আর্কাইভ</span>';
+    const button = document.createElement("button");
+    button.textContent = "বিভাগ দেখুন";
+    button.addEventListener("click", () => selectCategory(index));
+    card.append(heading, description, tags, button);
+    grid.appendChild(card);
+
+    const testOption = document.createElement("option");
+    testOption.value = row.id;
+    testOption.textContent = row.name;
+    testSelect.appendChild(testOption);
+
+    const solutionOption = document.createElement("option");
+    solutionOption.value = String(index);
+    solutionOption.textContent = row.name;
+    solutionSelect.appendChild(solutionOption);
+
+    const solutionCard = document.createElement("div");
+    solutionCard.className = "card";
+    const solutionHeading = document.createElement("h3");
+    solutionHeading.textContent = row.name;
+    const solutionText = document.createElement("p");
+    solutionText.textContent = "বিগত প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যাসহ জব সলিউশন।";
+    const solutionButton = document.createElement("button");
+    solutionButton.textContent = "এই বিভাগের জব সলিউশন";
+    solutionButton.addEventListener("click", () => openSolution(index));
+    solutionCard.append(solutionHeading, solutionText, solutionButton);
+    solutionGrid.appendChild(solutionCard);
+  });
+
+  testSelect.onchange = renderTests;
+  document.getElementById("testType").onchange = renderTests;
+  solutionSelect.onchange = renderSolution;
+  renderTests();
+  renderSolution();
+}
+
+function selectCategory(index){
+  if(!categoryRows[index]) return;
+  document.getElementById("testCategory").value = categoryRows[index].id;
+  document.getElementById("tests").scrollIntoView({behavior:"smooth"});
+  renderTests();
+}
+
+function renderTests(){
+  const selected = categoryRows.find(row => row.id === document.getElementById("testCategory").value);
+  const type = document.getElementById("testType").value;
+  document.getElementById("testList").textContent = selected
+    ? selected.name + " — " + type + "। বাস্তব পরীক্ষা/প্রশ্ন এখনো ডেটাবেজে যোগ করে এই অংশে যুক্ত করা হয়নি।"
+    : "ডেটাবেজ থেকে পরীক্ষার বিভাগ লোড হলে এখানে দেখাবে।";
+}
+
+function openSolution(index){
+  if(!categoryRows[index]) return;
+  document.getElementById("solutionCategory").value = String(index);
+  renderSolution();
+  document.getElementById("job-solutions").scrollIntoView({behavior:"smooth"});
+}
+
+function renderSolution(){
+  const row = categoryRows[Number(document.getElementById("solutionCategory").value)];
+  const details = document.getElementById("solutionDetails");
+  details.replaceChildren();
+  if(!row) return;
+
+  const heading = document.createElement("h3");
+  heading.textContent = row.name + " — জব সলিউশন";
+  const description = document.createElement("p");
+  description.textContent = "এই বিভাগে বিগত বছরের প্রশ্ন, প্রতিটি প্রশ্নের সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা বছর ও পরীক্ষা অনুযায়ী সাজানো থাকবে।";
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = "এখন এটি নকশা/ডেমো। বাস্তব প্রশ্ন ও সমাধান ডেটাবেজে যোগ করার পর এখানে দেখা যাবে।";
+  details.append(heading, description, note);
+}
+
+loadCategories();
+
+const quiz=[{q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",a:["১৬ ডিসেম্বর ১৯৭১","১৬ ডিসেম্বর ১৯৭২","২৬ মার্চ ১৯৭১"],correct:1},{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["শাপলা","গোলাপ","জুঁই"],correct:0}];
+const qa=document.getElementById('quizArea');quiz.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('');qa.appendChild(d)});
+function submitQuiz(){let correct=0,wrong=0,skipped=0;quiz.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(!v)skipped++;else if(+v.value===q.correct)correct++;else wrong++});document.getElementById('quizResult').textContent=`ডেমো ফলাফল: সঠিক ${correct}, ভুল ${wrong}, উত্তর দেননি ${skipped}।`;let old=JSON.parse(localStorage.getItem('cc_demo')||'{"attempts":0,"passed":0,"failed":0,"correct":0,"wrong":0,"skipped":0}');old.attempts++;if(correct>=1)old.passed++;else old.failed++;old.correct+=correct;old.wrong+=wrong;old.skipped+=skipped;localStorage.setItem('cc_demo',JSON.stringify(old));updateStats()}
+function updateStats(){let s=JSON.parse(localStorage.getItem('cc_demo')||'{"attempts":0,"passed":0,"failed":0,"correct":0,"wrong":0,"skipped":0}');document.getElementById('attempts').textContent=s.attempts;document.getElementById('passed').textContent=s.passed;document.getElementById('failed').textContent=s.failed;document.getElementById('answers').textContent=`${s.correct} / ${s.wrong} / ${s.skipped}`}
+updateStats();
+</script>
+</body>
+</html>
