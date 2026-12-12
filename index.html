@@ -69,54 +69,134 @@ const SUPABASE_URL = "https://tqswjiseibxxlhgpgnhv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tbwuPhnG1ZI8WGwRtfJtLw_eev8RaV5";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-async function checkSupabaseConnection(){
+let categories = [];
+let categoryRows = [];
+
+function showConnectionMessage(message, success=false){
   const status = document.getElementById("supabaseStatus");
+  status.textContent = message;
+  status.style.background = success ? "#e8f7ef" : "#fff4d6";
+}
+
+async function loadCategories(){
   try{
-    const { error } = await supabaseClient.from("exam_categories").select("*").limit(1);
-    if(error){
-      status.textContent = "Supabase client তৈরি হয়েছে, কিন্তু exam_categories টেবিল পড়া যায়নি: " + error.message;
-      status.style.background = "#fff4d6";
-    }else{
-      status.textContent = "Supabase সংযোগ সফল এবং exam_categories টেবিল থেকে তথ্য পড়া যাচ্ছে।";
-      status.style.background = "#e8f7ef";
+    const { data, error } = await supabaseClient
+      .from("exam_categories")
+      .select("id, slug, name, description, is_active")
+      .eq("is_active", true)
+      .order("name", { ascending: true });
+
+    if(error) throw error;
+    if(!data || data.length === 0){
+      showConnectionMessage("Supabase সংযোগ হয়েছে, কিন্তু exam_categories টেবিলে সক্রিয় কোনো বিভাগ পাওয়া যায়নি।");
+      return;
     }
-  }catch(err){
-    status.textContent = "সংযোগ যাচাই করা যায়নি। ইন্টারনেট বা Supabase সেটিংস পরীক্ষা করতে হবে।";
-    status.style.background = "#fff4d6";
+
+    categoryRows = data;
+    categories = data.map(row => row.name);
+    renderCategorySections();
+    showConnectionMessage("Supabase সংযোগ সফল। ডেটাবেজ থেকে " + data.length + "টি সক্রিয় পরীক্ষার বিভাগ লোড হয়েছে।", true);
+  }catch(error){
+    showConnectionMessage("বিভাগ লোড করা যায়নি: " + (error.message || "অজানা সমস্যা"));
   }
 }
-checkSupabaseConnection();
 
-const categories=["BCS","প্রাথমিক শিক্ষক নিয়োগ","ব্যাংক জব","NTRCA / শিক্ষক নিবন্ধন","৯ম–২০তম গ্রেড"];
-const grid=document.getElementById('categoryGrid');
-categories.forEach((c,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${c}</h3><p>বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্টের প্রস্তুতি।</p><span class="tag">পরীক্ষা</span> <span class="tag">আর্কাইভ</span><br><button onclick="selectCategory(${i})">বিভাগ দেখুন</button>`;grid.appendChild(d)});
-const select=document.getElementById('testCategory');categories.forEach(c=>{let o=document.createElement('option');o.textContent=c;select.appendChild(o)});
-function selectCategory(i){select.selectedIndex=i;document.getElementById('tests').scrollIntoView({behavior:'smooth'});renderTests()}
-function renderTests(){document.getElementById('testList').innerHTML=`<p><b>${select.value}</b> — ${document.getElementById('testType').value}</p><p class="muted">এখনো বাস্তব পরীক্ষা ডেটাবেজ থেকে লোড হচ্ছে না। Supabase সংযোগ যাচাইয়ের পর পরীক্ষা-সংক্রান্ত টেবিল ও নিরাপদ নীতিমালা যুক্ত করে এখানে সংরক্ষিত পরীক্ষা দেখানো হবে।</p>`}
-select.onchange=renderTests;document.getElementById('testType').onchange=renderTests;renderTests();
+function renderCategorySections(){
+  const grid = document.getElementById("categoryGrid");
+  const testSelect = document.getElementById("testCategory");
+  const solutionGrid = document.getElementById("solutionGrid");
+  const solutionSelect = document.getElementById("solutionCategory");
 
-const solutionGrid=document.getElementById('solutionGrid');
-const solutionSelect=document.getElementById('solutionCategory');
-categories.forEach((c,i)=>{
-  const option=document.createElement('option'); option.value=i; option.textContent=c; solutionSelect.appendChild(option);
-  const card=document.createElement('div'); card.className='card';
-  card.innerHTML=`<h3>${c}</h3><p>বিগত প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যাসহ জব সলিউশন।</p><button onclick="openSolution(${i})">এই বিভাগের জব সলিউশন</button>`;
-  solutionGrid.appendChild(card);
-});
-function openSolution(i){
-  solutionSelect.value=String(i);
+  grid.replaceChildren();
+  testSelect.replaceChildren();
+  solutionGrid.replaceChildren();
+  solutionSelect.replaceChildren();
+
+  categoryRows.forEach((row, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = row.name;
+    const description = document.createElement("p");
+    description.textContent = row.description || "বিষয়ভিত্তিক, টপিকভিত্তিক ও পূর্ণাঙ্গ মডেল টেস্টের প্রস্তুতি।";
+    const tags = document.createElement("div");
+    tags.innerHTML = '<span class="tag">পরীক্ষা</span> <span class="tag">আর্কাইভ</span>';
+    const button = document.createElement("button");
+    button.textContent = "বিভাগ দেখুন";
+    button.addEventListener("click", () => selectCategory(index));
+    card.append(heading, description, tags, button);
+    grid.appendChild(card);
+
+    const testOption = document.createElement("option");
+    testOption.value = row.id;
+    testOption.textContent = row.name;
+    testSelect.appendChild(testOption);
+
+    const solutionOption = document.createElement("option");
+    solutionOption.value = String(index);
+    solutionOption.textContent = row.name;
+    solutionSelect.appendChild(solutionOption);
+
+    const solutionCard = document.createElement("div");
+    solutionCard.className = "card";
+    const solutionHeading = document.createElement("h3");
+    solutionHeading.textContent = row.name;
+    const solutionText = document.createElement("p");
+    solutionText.textContent = "বিগত প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যাসহ জব সলিউশন।";
+    const solutionButton = document.createElement("button");
+    solutionButton.textContent = "এই বিভাগের জব সলিউশন";
+    solutionButton.addEventListener("click", () => openSolution(index));
+    solutionCard.append(solutionHeading, solutionText, solutionButton);
+    solutionGrid.appendChild(solutionCard);
+  });
+
+  testSelect.onchange = renderTests;
+  document.getElementById("testType").onchange = renderTests;
+  solutionSelect.onchange = renderSolution;
+  renderTests();
   renderSolution();
-  document.getElementById('job-solutions').scrollIntoView({behavior:'smooth'});
 }
+
+function selectCategory(index){
+  if(!categoryRows[index]) return;
+  document.getElementById("testCategory").value = categoryRows[index].id;
+  document.getElementById("tests").scrollIntoView({behavior:"smooth"});
+  renderTests();
+}
+
+function renderTests(){
+  const selected = categoryRows.find(row => row.id === document.getElementById("testCategory").value);
+  const type = document.getElementById("testType").value;
+  document.getElementById("testList").textContent = selected
+    ? selected.name + " — " + type + "। বাস্তব পরীক্ষা/প্রশ্ন এখনো ডেটাবেজে যোগ করে এই অংশে যুক্ত করা হয়নি।"
+    : "ডেটাবেজ থেকে পরীক্ষার বিভাগ লোড হলে এখানে দেখাবে।";
+}
+
+function openSolution(index){
+  if(!categoryRows[index]) return;
+  document.getElementById("solutionCategory").value = String(index);
+  renderSolution();
+  document.getElementById("job-solutions").scrollIntoView({behavior:"smooth"});
+}
+
 function renderSolution(){
-  const category=categories[Number(solutionSelect.value)];
-  document.getElementById('solutionDetails').innerHTML=
-    `<h3>${category} — জব সলিউশন</h3>
-     <p>এই বিভাগে ${category}-এর বিগত বছরের প্রশ্ন, প্রতিটি প্রশ্নের সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা বছর ও পরীক্ষা অনুযায়ী সাজানো থাকবে।</p>
-     <p class="muted">এখন এটি নকশা/ডেমো। বাস্তব প্রশ্ন ও সমাধান Supabase ডেটাবেজে যোগ করে সংযুক্ত করার পর এখানে দেখা যাবে।</p>`;
+  const row = categoryRows[Number(document.getElementById("solutionCategory").value)];
+  const details = document.getElementById("solutionDetails");
+  details.replaceChildren();
+  if(!row) return;
+
+  const heading = document.createElement("h3");
+  heading.textContent = row.name + " — জব সলিউশন";
+  const description = document.createElement("p");
+  description.textContent = "এই বিভাগে বিগত বছরের প্রশ্ন, প্রতিটি প্রশ্নের সঠিক উত্তর এবং বিস্তারিত ব্যাখ্যা বছর ও পরীক্ষা অনুযায়ী সাজানো থাকবে।";
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = "এখন এটি নকশা/ডেমো। বাস্তব প্রশ্ন ও সমাধান ডেটাবেজে যোগ করার পর এখানে দেখা যাবে।";
+  details.append(heading, description, note);
 }
-solutionSelect.onchange=renderSolution;
-renderSolution();
+
+loadCategories();
 
 const quiz=[{q:"বাংলাদেশের সংবিধান কার্যকর হয় কবে?",a:["১৬ ডিসেম্বর ১৯৭১","১৬ ডিসেম্বর ১৯৭২","২৬ মার্চ ১৯৭১"],correct:1},{q:"বাংলাদেশের জাতীয় ফুল কোনটি?",a:["শাপলা","গোলাপ","জুঁই"],correct:0}];
 const qa=document.getElementById('quizArea');quiz.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q.q}</b>`+q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('');qa.appendChild(d)});
